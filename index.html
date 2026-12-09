@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#20b9b0">
+  <meta name="description" content="Biografía personal: estudiante de ASIX, escritor de Minimal Souls at Kelso y amante del rock y el dance pop.">
+  <title>AlternativeMACOGA | Martí Costa Garcia</title>
+  <style>
+    :root {
+      --aqua: #20b9b0;
+      --turquoise: #55d6c8;
+      --deep: #123b43;
+      --ink: #20343a;
+      --muted: #64777b;
+      --paper: #f4fbfa;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .hero {
+      min-height: 76vh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 1.5rem;
+      color: white;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 25%),
+        radial-gradient(circle at 85% 75%, rgba(255,255,255,.18), transparent 22%),
+        linear-gradient(135deg, #117f88, var(--aqua) 55%, var(--turquoise));
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px; height: 430px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      right: -150px; top: -190px;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.05), 0 0 0 75px rgba(255,255,255,.04);
+    }
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block;
+      padding: .35rem .85rem;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      font-size: .82rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 1.2rem 0 .7rem;
+      font-size: clamp(2.8rem, 8vw, 5.7rem);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+    }
+    .hero p { margin: 0 auto; max-width: 590px; font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: rgba(255,255,255,.92); }
+    .scroll-link {
+      display: inline-block; margin-top: 2rem; padding: .8rem 1.2rem;
+      border-radius: 999px; background: white; color: var(--deep);
+      text-decoration: none; font-weight: 700; transition: transform .2s, box-shadow .2s;
+    }
+    .scroll-link:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #075d6540; }
+    main { width: min(1050px, calc(100% - 2.5rem)); margin: -2.5rem auto 4rem; position: relative; }
+    section {
+      background: var(--white); border: 1px solid #e3f0ee; border-radius: 22px;
+      padding: clamp(1.4rem, 4vw, 2.5rem); margin-bottom: 1.3rem;
+      box-shadow: 0 12px 35px rgba(22, 80, 82, .055);
+    }
+    h2 { color: var(--deep); margin: 0 0 1rem; font-size: 1.65rem; letter-spacing: -.025em; }
+    .intro { font-size: 1.08rem; color: #435b60; max-width: 790px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .fact {
+      padding: 1.15rem; border-radius: 16px; background: #f1faf9;
+      border: 1px solid #e0f2ef;
+    }
+    .fact small { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; }
+    .fact strong { display: block; margin-top: .25rem; color: var(--deep); font-size: 1.05rem; }
+    .book {
+      display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem; align-items: center;
+    }
+    .book-cover {
+      min-height: 205px; border-radius: 8px 15px 15px 8px; padding: 1rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: white; background: linear-gradient(155deg, #153d49, #1d8f8b 70%, #70d7c6);
+      box-shadow: 7px 8px 18px #163c3b25; border-left: 7px solid rgba(0,0,0,.16);
+    }
+    .book-cover span { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+    .book-cover b { font-family: Georgia, serif; font-size: 1.35rem; line-height: 1.15; }
+    .book-cover em { font-size: .7rem; opacity: .8; }
+    .book-details {
+      margin-top: 1.15rem; padding: 1.15rem 1.25rem;
+      border-radius: 16px; background: #f3faf9; border: 1px solid #e0f2ef;
+    }
+    .book-details h4 { margin: .2rem 0 .35rem; color: var(--deep); font-size: 1rem; }
+    .book-details p { margin: 0 0 .9rem; color: #435b60; }
+    .book-details p:last-child { margin-bottom: 0; }
+    .spoiler-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      width: 100%; margin-top: 1.4rem; padding: 1.1rem 1.3rem;
+      border: 1px solid #9edbd2; border-radius: 15px;
+      background: linear-gradient(110deg, #dff8f2, #edf9fb);
+      color: #145e60; font: inherit; font-weight: 800; text-align: left;
+      cursor: pointer; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .spoiler-toggle:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #1a77771c; }
+    .spoiler-toggle:focus-visible { outline: 3px solid #299e98; outline-offset: 3px; }
+    .spoiler-toggle .spoiler-arrow { flex: 0 0 auto; font-size: 1.2rem; transition: transform .2s ease; }
+    .spoiler-toggle[aria-expanded="true"] .spoiler-arrow { transform: rotate(180deg); }
+    .spoiler-panel {
+      margin-top: .8rem; padding: 1.35rem; border: 1px solid #d6eae6;
+      border-radius: 16px; background: #fbfefd; color: #435b60;
+    }
+    .spoiler-panel[hidden] { display: none; }
+    .spoiler-panel h3 { margin: 1.15rem 0 .4rem; color: var(--deep); font-size: 1.08rem; }
+    .spoiler-panel h3:first-child { margin-top: 0; }
+    .spoiler-panel p { margin: 0 0 .85rem; }
+    .spoiler-panel p:last-child { margin-bottom: 0; }
+    .music-tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .tag { padding: .5rem .85rem; border-radius: 999px; color: #116d6d; background: #e5f8f5; font-weight: 700; }
+    .color-swatch { display: inline-flex; align-items: center; gap: .7rem; }
+    .swatch { width: 27px; height: 27px; border-radius: 50%; background: linear-gradient(135deg, #36c7bc, #65d8c6); border: 2px solid white; box-shadow: 0 0 0 1px #b8e8e1; }
+    .note { border-left: 4px solid var(--aqua); padding: .2rem 0 .2rem 1rem; color: #53686c; }
+    footer { text-align: center; padding: 1rem 1.5rem 2.5rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 650px) {
+      .grid { grid-template-columns: 1fr; }
+      .book { grid-template-columns: 1fr; }
+      .book-cover { width: 150px; }
+      main { width: min(100% - 1.2rem, 1050px); }
+      section { border-radius: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">Mi espacio personal</span>
+      <h1>¡Hola!<br>Soy Martí Costa Garcia.</h1>
+      <p>También puedes encontrarme como <strong>AlternativeMACOGA</strong>: un nombre que reúne las iniciales de Martí, Costa y Garcia.</p>
+      <a class="scroll-link" href="#sobre-mi">Conóceme un poco más ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <p class="intro">
+        Soy español y actualmente estudio <strong>Administración de Sistemas Informáticos en Red (ASIX)</strong>.
+        En internet utilizo el seudónimo <strong>AlternativeMACOGA</strong>, formado a partir de las iniciales de mi nombre y apellidos: Martí, Costa y Garcia. Me interesa el mundo de la tecnología y todo lo que puedo aprender creando, explorando y poniendo
+        en práctica nuevas ideas. También tengo una faceta creativa: soy autor del libro
+        <em>Minimal Souls at Kelso</em>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Algunos datos personales</h2>
+      <div class="grid">
+        <div class="fact"><small>Fecha de nacimiento</small><strong>15 de diciembre de 2005</strong></div>
+        <div class="fact"><small>Nacionalidad</small><strong>Española</strong></div>
+        <div class="fact"><small>Estudios actuales</small><strong>ASIX</strong></div>
+        <div class="fact"><small>Formación completada</small><strong>ESO y SMIX</strong></div>
+        <div class="fact">
+          <small>Color favorito</small>
+          <strong class="color-swatch"><span class="swatch" aria-hidden="true"></span> Aguamarina - turquesa</strong>
+        </div>
+        <div class="fact"><small>Géneros musicales favoritos</small><strong>Rock y dance pop</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mi libro</h2>
+      <div class="book">
+        <div class="book-cover" role="img" aria-label="Diseño conceptual de portada para Minimal Souls at Kelso">
+          <span>Original de: Martí</span>
+          <b>Minimal<br>Souls<br>at Kelso</b>
+          <em>Libro</em>
+        </div>
+        <div>
+          <h3>Minimal Souls at Kelso</h3>
+          <p class="intro">
+            <em>Minimal Souls at Kelso</em> es una novela de misterio, fantasía y ciencia ficción
+            ambientada en Kelso, un pueblo escocés cuyo pasado parece seguir influyendo en el presente.
+            Lo que al principio podría parecer una sucesión de sucesos extraños en un lugar tranquilo
+            pronto se convierte en una investigación mucho más amplia: las leyendas locales, los
+            recuerdos de sus habitantes y ciertos acontecimientos históricos empiezan a encajar de
+            formas inquietantes.
+          </p>
+          <p class="intro" style="margin-top: .9rem">
+            La historia nos acerca a Rory y a su entorno. Sus experiencias poco habituales hacen que
+            la frontera entre lo que ve, lo que recuerda y lo que realmente sucede resulte cada vez
+            más difícil de interpretar. Linna conoce fragmentos importantes de la historia de Kelso
+            y ayuda a abrir nuevas líneas de investigación. A su alrededor aparecen otros personajes
+            que aportan perspectivas, preguntas y motivos propios para seguir adelante. La narración
+            va reuniendo sus caminos a medida que el grupo intenta comprender qué está ocurriendo.
+          </p>
+
+          <div class="book-details">
+            <h4>Un pueblo con un pasado por descubrir</h4>
+            <p>
+              Kelso no funciona únicamente como escenario: su historia es una pieza esencial del
+              enigma. En el libro aparecen relatos sobre sucesos antiguos, referencias a un
+              acontecimiento relacionado con un meteorito y menciones a una energía particular
+              conocida como <em>ore</em>. Estos elementos forman parte del trasfondo fantástico y
+              científico de la novela. Se presentan progresivamente, por lo que descubrir cómo se
+              relacionan es parte de la experiencia de lectura.
+            </p>
+            <h4>Personajes, pistas y relaciones</h4>
+            <p>
+              La investigación no avanza solo mediante explicaciones: también lo hace a través de
+              conversaciones, desacuerdos, sospechas y revelaciones parciales. La relación entre
+              Rory y Linna, la incorporación de nuevos compañeros y las preguntas que rodean a
+              Kenzy dan forma a una trama coral. Cada personaje parece conocer una parte distinta
+              del rompecabezas, y no siempre resulta sencillo saber qué información falta.
+            </p>
+            <h4>Una mezcla de géneros</h4>
+            <p>
+              La novela combina suspense sobrenatural, aventura y ciencia ficción. Los fenómenos
+              inexplicables conviven con hipótesis, investigaciones y referencias a la historia
+              del pueblo. También aparecen cuestiones como la memoria, el paso del tiempo, las almas,
+              la identidad y la confianza: ¿hasta qué punto podemos fiarnos de lo que percibimos?,
+              ¿qué ocurre cuando el pasado irrumpe en la vida cotidiana?
+            </p>
+          </div>
+
+          <p class="intro" style="margin-top: .9rem">
+            El tono alterna momentos de intriga y tensión con escenas centradas en la convivencia
+            del grupo y sus reacciones ante lo desconocido. A medida que la investigación avanza,
+            el misterio adquiere una escala mayor y obliga a los personajes a replantearse lo que
+            creían saber. Esta presentación evita deliberadamente explicar las conexiones decisivas,
+            los acontecimientos clave y el desenlace: la intención es acercarte al universo del
+            libro sin quitarte el placer de descubrirlo.
+          </p>
+          <p class="note" style="margin-top: 1rem">
+            <strong>Lectura sin spoilers:</strong> se mencionan algunos conceptos del universo
+            —como el meteorito y la energía <em>ore</em>—, pero no se desvelan sus implicaciones
+            completas ni los giros importantes de la trama.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spoiler-section" aria-label="Historia completa con spoilers">
+      <button class="spoiler-toggle" id="spoilerToggle" type="button"
+              aria-expanded="false" aria-controls="spoilerPanel">
+        <span>Spoilers del libro y historia completa</span>
+        <span class="spoiler-arrow" aria-hidden="true">⌄</span>
+      </button>
+      <div class="spoiler-panel" id="spoilerPanel" hidden>
+        <p><strong>⚠️ Aviso: a partir de aquí se desvelan acontecimientos importantes, identidades, muertes y el desenlace de <em>Minimal Souls at Kelso</em>.</strong> Este apartado cuenta la historia siguiendo los grandes bloques de la novela; contiene spoilers deliberadamente para quien quiera conocer el argumento completo.</p>
+
+        <h3>1. Las visiones de Rory y los primeros secretos de Kelso</h3>
+        <p>La novela comienza el 9 de septiembre de 1987, durante la celebración del Haggis Hurling en Kelso. Rory Millstone, que está buscando a Linna, su amiga, sufre una visión aterradora: aparece en un espacio oscuro, oye una voz que lo llama y se acerca a una puerta tras la que hay una luz rojiza. La experiencia termina con un dolor físico extremo y deja a Rory confundido, pálido y con recuerdos que no encajan. Linna intenta tranquilizarlo, pero pronto queda claro que sabe más de lo que cuenta.</p>
+        <p>Mientras recorren los alrededores del pueblo, Rory descubre que los rumores sobre el bosque, las desapariciones y la familia de Kenzy pueden estar conectados. También recuerda a Rubén, un antiguo compañero español cuya desaparición y posterior hallazgo del cuerpo marcaron a los habitantes del colegio. En Kenzy’s Bhurgair conoce o vuelve a encontrarse con personajes de su entorno, incluido su tío Glorio, y empieza a sospechar de Kenzy. El antiguo director Wilford Montgomery Afton le habla de la extraordinaria longevidad de Kenzy y de episodios históricos relacionados con él. Wilford advierte a Rory de que acercarse demasiado a esa verdad puede ser peligroso.</p>
+
+        <h3>2. Linna, Martí y el origen de la energía</h3>
+        <p>La narración pasa a Linna y revela que su historia es mucho más antigua de lo que aparenta. Linna recuerda haber nacido en 1551, en un pueblo de Israel, de padres españoles llamados Jacob y Karen. Cuando su familia huye de unos perseguidores, su padre se queda atrás y muere para protegerlas. Su madre la lleva hasta Martí, un sabio guerrero de aspecto joven que, pese a los siglos transcurridos, conserva la misma apariencia.</p>
+        <p>En la casa de Martí, Linna toca una extraña piedra celeste. Ese contacto desencadena una serie de acontecimientos que la ponen en manos de Kenzy. Este pretende utilizarla en un ritual público para conseguir un poder superior. Martí irrumpe en la ceremonia y ayuda a Linna a manifestar una energía roja, frustrando el sacrificio. Después se explica que la piedra y los meteoritos están relacionados con distintas energías y con alteraciones del espacio-tiempo.</p>
+        <p>La historia de Kenzy también se amplía: siglos atrás entró en contacto con un fragmento celeste y quedó atrapado en una dimensión donde experimentó un bucle de sufrimiento de 47 años. De ese contacto procede la energía celeste, que puede relacionarse con el dolor de los vivos y de quienes han muerto, además de permitir el acceso al limbo. Rory posee esa energía de forma extraordinariamente intensa. Linna, por su parte, conoce diferentes tipos de <em>ore</em> y sus propiedades, aunque todavía no revela todo lo que sabe.</p>
+
+        <h3>3. El limbo y los 47 años de Rory</h3>
+        <p>Rory acaba entrando en una dimensión limítrofe junto a Kenzy. Allí aparecen almas de personas fallecidas que lo acusan por el sufrimiento y las muertes que ha provocado. Kenzy admite que su contacto con el meteorito cambió su existencia, pero su explicación no borra la responsabilidad por sus actos. Rory presencia el peso de esas víctimas y comparte con Kenzy un periodo que para él se siente como unos 47 años, aunque en el mundo exterior apenas ha transcurrido tiempo. Finalmente despierta en 1987, en el mismo lugar donde había perdido el conocimiento.</p>
+        <p>El regreso no significa que todo haya terminado. Rory queda físicamente afectado por la experiencia y Linna le confirma que el tiempo vivido en aquella dimensión no coincide con el del mundo real. Los dos continúan investigando, mientras la novela intercala escenas de convivencia, humor y tensión con nuevas pistas sobre el pasado de Kelso.</p>
+
+        <h3>4. El grupo descubre qué es el <em>ore</em></h3>
+        <p>En el colegio Beira, Rory y Linna se relacionan con Mike Murray y Alexander; más adelante también se incorporan Bonnie y otros personajes. Las conversaciones revelan que el meteorito dejó una huella energética en algunas personas y que cada tipo de <em>ore</em> tiene características propias. Se habla, entre otros, del red ore de Linna, el blue ore vinculado a Rory y Kenzy, el green ore de Alexander y el pink ore de Bonnie. Mike también tiene una energía particular. No se trata solo de poderes: el origen de cada energía está unido a la historia del meteorito, a la herencia y a los acontecimientos de Kelso.</p>
+        <p>Las experiencias extrañas se multiplican: apariciones, voces, fenómenos que parecen alterar el tiempo y sucesos que los demás no siempre pueden percibir. La figura de Wilford vuelve a ser importante, porque Rory llega a verlo a pesar de que le dicen que murió. Linna interpreta que pudo encontrarse con su alma. El grupo empieza a comprender que las desapariciones y las muertes no son incidentes aislados, sino parte de una trama mucho más antigua.</p>
+
+        <h3>5. Jeremy busca a Rubén y la investigación se vuelve peligrosa</h3>
+        <p>La perspectiva de Jeremy, detective y hermano mayor de Rubén, amplía la investigación desde el ámbito policial. Jeremy sigue pistas relacionadas con desapariciones, cadáveres y posibles conexiones con la familia Kenzy. Su búsqueda lo lleva de nuevo a Kelso y a Shedden Park. Allí encuentra indicios inquietantes y acaba coincidiendo con Rory y sus compañeros. El grupo descubre que sus investigaciones individuales apuntan al mismo misterio y decide colaborar.</p>
+        <p>En el bosque y sus alrededores aparecen nuevas amenazas, entre ellas el exclawker, una criatura de otra dimensión. Los personajes deben huir, protegerse y aprender a utilizar sus energías. La desaparición de Mike y el peligro que rodea a los demás hacen que el objetivo deje de ser únicamente averiguar qué ocurrió en el pasado: ahora también deben rescatar a sus amigos y sobrevivir.</p>
+
+        <h3>6. La verdad sobre Kenzy y Rory III</h3>
+        <p>Una de las revelaciones centrales es que el Kenzy que el grupo ha conocido no es el origen último de todo el mal. La identidad que se presenta como Kenzy está relacionada con Rory III, antepasado de Rory y verdadero responsable de buena parte de la tragedia. Rory III ha manipulado a otros seres y ha utilizado a Kenzy como instrumento de sus planes. El nombre Kenzy está ligado al hijo al que Rory III ha sometido durante siglos, moldeándolo mediante el abuso y la violencia para convertirlo en un arma.</p>
+        <p>La novela explica también que el meteorito procede de un planeta destruido y que el <em>raagdrag ore</em> y sus distintas manifestaciones están en el centro de los experimentos y rituales. Kenzy había investigado esas energías durante siglos. La ambición de Rory III, en cambio, va mucho más allá de comprenderlas: quiere apropiarse de su poder y utilizar el sufrimiento de otros como combustible. La dimensión, las almas atrapadas y las falsas apariencias forman parte de ese mecanismo.</p>
+
+        <h3>7. La dimensión, el plan y los sacrificios</h3>
+        <p>El grupo llega a una zona que parece segura, pero resulta ser otra pieza de la trampa. En una cabaña encuentran equipos de radio, walkie-talkies y aparatos para estudiar las interferencias. Linna intenta organizar la huida y explica parte de lo que sabe sobre los tipos de <em>ore</em>. Los personajes se enfrentan al exclawker y a fenómenos que deforman el espacio, mientras intentan localizar a Mike. Alexander y Bonnie también deben afrontar sus propios conflictos familiares y la relación entre ambos.</p>
+        <p>La investigación conduce a un espacio vinculado al subsuelo de Kenzy’s Bhurgair y a una dimensión donde el tiempo, la gravedad y la percepción dejan de comportarse con normalidad. Las energías de los personajes se ponen a prueba. Durante la huida, el grupo atraviesa un túnel que se derrumba y se orienta por una luz al fondo. La escena de la canción que cantan juntos se convierte en un momento de unión y resistencia en medio del peligro. Consiguen avanzar, aunque no todos salen ilesos y las pérdidas dejan consecuencias físicas y emocionales.</p>
+        <p>En ese tramo también se hace evidente que Linna ha ocultado información y que su vínculo con Martí es decisivo. Su conocimiento de las energías y de los acontecimientos antiguos no es casual: lleva muchísimo tiempo implicada en el conflicto y ha estado intentando conducir la historia hacia un desenlace que ponga fin al ciclo de violencia.</p>
+
+        <h3>8. El enfrentamiento final</h3>
+        <p>En el capítulo final, Rory III aparece abiertamente y se enfrenta al grupo. El verdadero Kenzy se presenta como su hijo y obedece sus órdenes. Rory III exige que los mate y Kenzy atraviesa a Rory, dejándolo gravemente herido. Bonnie, Linna y Alexander intentan detenerlo, pero la diferencia de poder es abrumadora. Rory comprende entonces que Kenzy también es una víctima: ha vivido encerrado en una existencia de tortura y manipulación, educado para matar por voluntad de su padre.</p>
+        <p>Rory se niega a tratarlo únicamente como un enemigo y le hace ver que Rory III lo ha utilizado toda su vida. Kenzy se vuelve contra su padre, pero Rory III lo mata y consume su corazón para absorber su poder. En ese momento interviene Gregory, que revela que él y Doggy pertenecen a la raza blue del planeta destruido. Explica que Rory III había asesinado y utilizado a otros seres para experimentar con el dolor y aumentar su poder. Gregory se sacrifica mediante una bengala como parte del plan para detenerlo.</p>
+        <p>Doggy reaparece y, junto a él, llega Glorio, que se enfrenta a Rory III. Se revela que Glorio y Martí habían preparado un ritual final. Glorio explica a Linna que ella nació a raíz de un accidente temporal ocurrido cuando él encontró el laboratorio de Kenzy: allí vio experimentos con el cuerpo de una niña y con Doggy. Linna descubre así que su origen no es el que había creído y que su existencia está ligada directamente a los experimentos y al bache temporal.</p>
+        <p>Martí reúne la energía que impregna Kelso y ejecuta el ritual definitivo. Linna acepta que ese sacrificio es necesario. Tras un enfrentamiento de poder enorme, Rory III es derrotado y desaparece; en el lugar queda un pequeño asteroide azul. Martí explica que las almas y los asesinatos retenidos en el limbo dimensional han quedado liberados y que las víctimas pueden descansar en paz. Linna, Martí y otras almas se despiden y desaparecen.</p>
+
+        <h3>9. Epílogo: lo que queda después</h3>
+        <p>Con Rory III vencido, el ciclo de sufrimiento llega a su fin. Kelso puede empezar a recuperar una vida normal y la policía resuelve casos que habían quedado archivados o sin explicación. Kenzie queda destrozada por la muerte de su padre y acaba conociendo la verdad sobre él. Los supervivientes aceptan que algunas personas queridas ya no están: Linna y Mike no regresan, y Rubén recibe un entierro en Barcelona al que acuden Jeremy, Bonnie, Alexander y Rory.</p>
+        <p>El desenlace también devuelve a Doggy, cuya supervivencia forma parte del plan que habían preparado Gregory y Martí. Glorio y los demás pueden comenzar una nueva etapa, aunque las pérdidas permanecen en su memoria. Rory termina mirando hacia quienes se sacrificaron y hacia las almas que por fin han quedado libres. La novela cierra con la idea de que la familia no se limita a los lazos de sangre: también la forman quienes acompañan, protegen y permanecen unidos frente al dolor.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Un vínculo familiar curioso</h2>
+      <p class="intro">
+        Según la historia familiar que conozco, tengo un vínculo de sangre lejano con
+        <strong>Antonio García Birlán</strong>, relacionado con la formación de
+        <strong>Federico García Lorca</strong> como uno de sus maestros.
+      </p>
+      <p class="note">Una conexión familiar que añade un detalle especial a mi historia y a mi interés por la cultura y la literatura.</p>
+    </section>
+
+    <section>
+      <h2>Mis gustos</h2>
+      <p>La música es una de mis formas favoritas de expresión. Entre mis estilos preferidos están:</p>
+      <div class="music-tags">
+        <span class="tag">♫ Rock</span>
+        <span class="tag">♫ Dance pop</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hecho con ilusión · Mi biografía personal</p>
+  </footer>
+  <script>
+    const spoilerToggle = document.getElementById('spoilerToggle');
+    const spoilerPanel = document.getElementById('spoilerPanel');
+
+    spoilerToggle.addEventListener('click', () => {
+      const isExpanded = spoilerToggle.getAttribute('aria-expanded') === 'true';
+      spoilerToggle.setAttribute('aria-expanded', String(!isExpanded));
+      spoilerPanel.hidden = isExpanded;
+    });
+  </script>
+</body>
+</html>
